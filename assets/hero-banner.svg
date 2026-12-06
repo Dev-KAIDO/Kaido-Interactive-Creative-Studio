@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 380" role="img" aria-labelledby="title desc">
+  <title id="title">Kaido Interactive Creative Studio Hero Banner</title>
+  <desc id="desc">Futuristic glassmorphism banner showcasing hand-gesture air drawing, geometric shape recognition, visual effects, and PySide6 studio UI.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="50%" stop-color="#0D1528"/>
+      <stop offset="100%" stop-color="#17102E"/>
+    </linearGradient>
+    <linearGradient id="cyanViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <radialGradient id="auraGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#060913" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#17102E" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridPat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background & Ambient Glows -->
+  <rect width="1400" height="380" rx="26" fill="url(#bgGrad)"/>
+  <rect width="1400" height="380" rx="26" fill="url(#gridPat)"/>
+  <circle cx="1060" cy="185" r="240" fill="url(#auraGlow)"/>
+  <circle cx="1220" cy="240" r="190" fill="url(#pinkGlow)"/>
+
+  <!-- Top Frost Highlight -->
+  <rect x="1" y="1" width="1398" height="378" rx="25" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Left Glass Title Card -->
+  <rect x="44" y="38" width="690" height="304" rx="20" fill="url(#glassCard)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="44" y="38" width="690" height="3" rx="2" fill="url(#cyanViolet)" opacity="0.9"/>
+
+  <!-- Pill Tag -->
+  <rect x="74" y="64" width="318" height="28" rx="14" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <circle cx="91" cy="78" r="4.5" fill="#4ADE80"/>
+  <text x="105" y="83" fill="#7DD3FC" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">COMPUTER VISION  •  PYSIDE6 GLASS UI</text>
+
+  <!-- Main Title -->
+  <text x="74" y="142" fill="#F8FAFC" font-family="Segoe UI,Arial,sans-serif" font-size="44" font-weight="800">Kaido Interactive</text>
+  <text x="74" y="194" fill="url(#cyanViolet)" font-family="Segoe UI,Arial,sans-serif" font-size="44" font-weight="800">Creative Studio</text>
+
+  <text x="74" y="236" fill="#CBD5E1" font-family="Segoe UI,Arial,sans-serif" font-size="16.5">
+    Touchless Hand-Gesture Air Drawing, Geometric Shape AI &amp; Real-Time FX
+  </text>
+
+  <!-- Feature Pills Row -->
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="600">
+    <rect x="74" y="266" width="144" height="34" rx="10" fill="#0F172A" fill-opacity="0.8" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="146" y="288" text-anchor="middle" fill="#E0F2FE">One Euro Smoothing</text>
+
+    <rect x="228" y="266" width="142" height="34" rx="10" fill="#0F172A" fill-opacity="0.8" stroke="#A855F7" stroke-opacity="0.5"/>
+    <text x="299" y="288" text-anchor="middle" fill="#F3E8FF">Smart Shape AI</text>
+
+    <rect x="380" y="266" width="142" height="34" rx="10" fill="#0F172A" fill-opacity="0.8" stroke="#EC4899" stroke-opacity="0.5"/>
+    <text x="451" y="288" text-anchor="middle" fill="#FCE7F3">7 Particle &amp; Glow FX</text>
+
+    <rect x="532" y="266" width="170" height="34" rx="10" fill="#0F172A" fill-opacity="0.8" stroke="#22C55E" stroke-opacity="0.5"/>
+    <text x="617" y="288" text-anchor="middle" fill="#DCFCE7">7 Live Camera Modes</text>
+  </g>
+
+  <!-- Right Side Visual Showcase: Hand Skeleton + Neon Geometry + Rasengan Vortex -->
+  <!-- Selection Box + Auto-Corrected Neon Circle -->
+  <g transform="translate(840, 62)">
+    <rect x="0" y="0" width="210" height="210" rx="12" fill="#0B1222" fill-opacity="0.7" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="6 5"/>
+    <!-- Hand-drawn dashed wavy stroke inside -->
+    <path d="M 105 26 C 154 22, 188 64, 184 108 C 180 154, 146 186, 102 184 C 58 182, 24 146, 26 102 C 28 58, 62 30, 105 26" fill="none" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 4"/>
+    <!-- Corrected Glowing Circle -->
+    <circle cx="105" cy="105" r="76" fill="none" stroke="#38BDF8" stroke-width="4.5" filter="url(#neon)"/>
+    <!-- Corner Resize Handles -->
+    <rect x="23" y="23" width="10" height="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="177" y="23" width="10" height="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="23" y="177" width="10" height="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="177" y="177" width="10" height="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+    <!-- Top Rotation Handle -->
+    <line x1="105" y1="28" x2="105" y2="-10" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="105" cy="-12" r="6" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+    <text x="105" y="236" text-anchor="middle" fill="#7DD3FC" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">SMART SHAPE: CIRCLE (96%)</text>
+  </g>
+
+  <!-- Stylized Triangle & Square + Color Wheel Badge on Far Right -->
+  <g transform="translate(1105, 58)">
+    <!-- Neon Triangle -->
+    <polygon points="110,12 188,142 32,142" fill="none" stroke="#A855F7" stroke-width="4" filter="url(#neon)"/>
+    <!-- Neon Square overlapping -->
+    <rect x="135" y="95" width="94" height="94" rx="4" fill="#0F172A" fill-opacity="0.55" stroke="#EC4899" stroke-width="3.5" filter="url(#neon)"/>
+    <!-- Rasengan Vortex / Hand Landmark Sparkles -->
+    <g transform="translate(68, 205)">
+      <circle cx="0" cy="0" r="34" fill="none" stroke="#22D3EE" stroke-width="2" stroke-opacity="0.7" stroke-dasharray="14 6"/>
+      <circle cx="0" cy="0" r="22" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.9" stroke-dasharray="8 5"/>
+      <circle cx="0" cy="0" r="9" fill="#38BDF8" filter="url(#neon)"/>
+      <!-- Spark particles -->
+      <circle cx="-38" cy="-14" r="3.5" fill="#F59E0B"/>
+      <circle cx="34" cy="-22" r="3" fill="#38BDF8"/>
+      <circle cx="28" cy="30" r="4" fill="#EC4899"/>
+      <circle cx="-26" cy="28" r="2.5" fill="#A855F7"/>
+      <circle cx="48" cy="4" r="2.5" fill="#4ADE80"/>
+    </g>
+    <!-- Mini Color Wheel Preview -->
+    <g transform="translate(185, 224)">
+      <circle cx="0" cy="0" r="32" fill="none" stroke="url(#cyanViolet)" stroke-width="11"/>
+      <circle cx="0" cy="0" r="15" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 340" role="img" aria-labelledby="title desc">
+  <title id="title">Hand Gesture Control Cheat Sheet</title>
+  <desc id="desc">Visual reference cards for all 7 stabilized hand gestures in Kaido Interactive Creative Studio.</desc>
+  <defs>
+    <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#13192D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="340" rx="22" fill="url(#gBg)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <text x="40" y="44" fill="#F8FAFC" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">Stabilized Hand Gesture Controls</text>
+  <text x="40" y="68" fill="#94A3B8" font-family="Segoe UI,Arial,sans-serif" font-size="13">Palm-scale normalized  •  Orientation invariant  •  Debounced &amp; cooldown-protected  •  Fully remappable in Settings</text>
+
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <!-- 1. Draw -->
+    <rect x="34" y="96" width="174" height="210" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+    <circle cx="121" cy="148" r="28" fill="#082F49" stroke="#38BDF8" stroke-width="2"/>
+    <text x="121" y="156" fill="#E0F2FE" font-size="24">☝️</text>
+    <text x="121" y="204" fill="#38BDF8" font-size="14" font-weight="700">1 Finger (Index)</text>
+    <text x="121" y="232" fill="#F8FAFC" font-size="13" font-weight="600">Smart Draw</text>
+    <text x="121" y="254" fill="#94A3B8" font-size="11.5">Smooth strokes +</text>
+    <text x="121" y="272" fill="#94A3B8" font-size="11.5">Auto Shape Snap</text>
+
+    <!-- 2. Hover Select -->
+    <rect x="226" y="96" width="174" height="210" rx="16" fill="#0F172A" stroke="#818CF8" stroke-width="1.6"/>
+    <circle cx="313" cy="148" r="28" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
+    <text x="313" y="156" fill="#E0E7FF" font-size="24">✌️</text>
+    <text x="313" y="204" fill="#818CF8" font-size="14" font-weight="700">2 Fingers</text>
+    <text x="313" y="232" fill="#F8FAFC" font-size="13" font-weight="600">Hover &amp; Select</text>
+    <text x="313" y="254" fill="#94A3B8" font-size="11.5">Stops stroke cleanly</text>
+    <text x="313" y="272" fill="#94A3B8" font-size="11.5">&amp; aims cursor</text>
+
+    <!-- 3. Pinch Drag -->
+    <rect x="418" y="96" width="174" height="210" rx="16" fill="#0F172A" stroke="#F59E0B" stroke-width="1.6"/>
+    <circle cx="505" cy="148" r="28" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
+    <text x="505" y="156" fill="#FEF3C7" font-size="24">🤏</text>
+    <text x="505" y="204" fill="#F59E0B" font-size="14" font-weight="700">Pinch (Thumb+Idx)</text>
+    <text x="505" y="232" fill="#F8FAFC" font-size="13" font-weight="600">Grab &amp; Manipulate</text>
+    <text x="505" y="254" fill="#94A3B8" font-size="11.5">Move, resize, rotate</text>
+    <text x="505" y="272" fill="#94A3B8" font-size="11.5">&amp; pick UI colors</text>
+
+    <!-- 4. Fist Erase -->
+    <rect x="610" y="96" width="174" height="210" rx="16" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
+    <circle cx="697" cy="148" r="28" fill="#450A0A" stroke="#F87171" stroke-width="2"/>
+    <text x="697" y="156" fill="#FEE2E2" font-size="24">✊</text>
+    <text x="697" y="204" fill="#F87171" font-size="14" font-weight="700">Closed Fist</text>
+    <text x="697" y="232" fill="#F8FAFC" font-size="13" font-weight="600">Spatial Eraser</text>
+    <text x="697" y="254" fill="#94A3B8" font-size="11.5">Splits strokes &amp;</text>
+    <text x="697" y="272" fill="#94A3B8" font-size="11.5">erases shapes</text>
+
+    <!-- 5. 3 Fingers Color -->
+    <rect x="802" y="96" width="174" height="210" rx="16" fill="#0F172A" stroke="#EC4899" stroke-width="1.6"/>
+    <circle cx="889" cy="148" r="28" fill="#500724" stroke="#EC4899" stroke-width="2"/>
+    <text x="889" y="156" fill="#FCE7F3" font-size="24">🤟</text>
+    <text x="889" y="204" fill="#EC4899" font-size="14" font-weight="700">3 Fingers</text>
+    <text x="889" y="232" fill="#F8FAFC" font-size="13" font-weight="600">Color Studio</text>
+    <text x="889" y="254" fill="#94A3B8" font-size="11.5">Opens floating</text>
+    <text x="889" y="272" fill="#94A3B8" font-size="11.5">color wheel panel</text>
+
+    <!-- 6. 4 Fingers Effects -->
+    <rect x="994" y="96" width="174" height="210" rx="16" fill="#0F172A" stroke="#A855F7" stroke-width="1.6"/>
+    <circle cx="1081" cy="148" r="28" fill="#2E1065" stroke="#A855F7" stroke-width="2"/>
+    <text x="1081" y="156" fill="#F3E8FF" font-size="24">🖖</text>
+    <text x="1081" y="204" fill="#A855F7" font-size="14" font-weight="700">4 Fingers</text>
+    <text x="1081" y="232" fill="#F8FAFC" font-size="13" font-weight="600">Toggle FX</text>
+    <text x="1081" y="254" fill="#94A3B8" font-size="11.5">Cooldown-safe FX</text>
+    <text x="1081" y="272" fill="#94A3B8" font-size="11.5">master switch</text>
+
+    <!-- 7. Open Palm Spiral -->
+    <rect x="1186" y="96" width="180" height="210" rx="16" fill="#0F172A" stroke="#4ADE80" stroke-width="1.6"/>
+    <circle cx="1276" cy="148" r="28" fill="#052E16" stroke="#4ADE80" stroke-width="2"/>
+    <text x="1276" y="156" fill="#DCFCE7" font-size="24">🖐️</text>
+    <text x="1276" y="204" fill="#4ADE80" font-size="14" font-weight="700">Open Palm (5)</text>
+    <text x="1276" y="232" fill="#F8FAFC" font-size="13" font-weight="600">Spiral Vortex</text>
+    <text x="1276" y="254" fill="#94A3B8" font-size="11.5">Rasengan aura or</text>
+    <text x="1276" y="272" fill="#94A3B8" font-size="11.5">hold-to-clear option</text>
+  </g>
+</svg>

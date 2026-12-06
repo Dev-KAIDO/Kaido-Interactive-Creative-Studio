@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 320" role="img" aria-labelledby="title desc">
+  <title id="title">Kaido Interactive Creative Studio Real-Time Architecture Pipeline</title>
+  <desc id="desc">Modular 6-stage real-time computer vision and rendering pipeline from webcam capture to PySide6 glass UI.</desc>
+  <defs>
+    <linearGradient id="pipeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090D18"/>
+      <stop offset="100%" stop-color="#11192E"/>
+    </linearGradient>
+    <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="35%" stop-color="#818CF8"/>
+      <stop offset="70%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <filter id="glowLine">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="320" rx="22" fill="url(#pipeBg)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <text x="42" y="46" fill="#F8FAFC" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700">Real-Time Modular Engine Pipeline</text>
+  <text x="42" y="70" fill="#94A3B8" font-family="Segoe UI,Arial,sans-serif" font-size="13.5">Off-UI QThread Capture  •  Unfiltered Tracking  •  Cached Vector Scene  •  Bounded Particle FX</text>
+
+  <path d="M 110 182 H 1290" stroke="url(#flowLine)" stroke-width="4" stroke-linecap="round" filter="url(#glowLine)" opacity="0.8"/>
+
+  <!-- 6 Pipeline Cards -->
+  <g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <!-- 01 -->
+    <rect x="34" y="102" width="198" height="162" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+    <circle cx="133" cy="134" r="18" fill="#082F49" stroke="#38BDF8" stroke-width="2"/>
+    <text x="133" y="139" fill="#7DD3FC" font-size="13" font-weight="700">01</text>
+    <text x="133" y="175" fill="#F8FAFC" font-size="15" font-weight="700">Camera Manager</text>
+    <text x="133" y="199" fill="#94A3B8" font-size="12">CAP_DSHOW + Fallback</text>
+    <text x="133" y="218" fill="#94A3B8" font-size="12">QThread Backpressure</text>
+    <text x="133" y="244" fill="#38BDF8" font-size="11" font-weight="600">camera/manager.py</text>
+
+    <!-- 02 -->
+    <rect x="260" y="102" width="198" height="162" rx="16" fill="#0F172A" stroke="#60A5FA" stroke-width="1.8"/>
+    <circle cx="359" cy="134" r="18" fill="#172554" stroke="#60A5FA" stroke-width="2"/>
+    <text x="359" y="139" fill="#BFDBFE" font-size="13" font-weight="700">02</text>
+    <text x="359" y="175" fill="#F8FAFC" font-size="15" font-weight="700">Hand Tracker</text>
+    <text x="359" y="199" fill="#94A3B8" font-size="12">21 Normalized Landmarks</text>
+    <text x="359" y="218" fill="#94A3B8" font-size="12">Rotation &amp; Scale Safe</text>
+    <text x="359" y="244" fill="#60A5FA" font-size="11" font-weight="600">tracking/hand_tracker.py</text>
+
+    <!-- 03 -->
+    <rect x="486" y="102" width="198" height="162" rx="16" fill="#0F172A" stroke="#818CF8" stroke-width="1.8"/>
+    <circle cx="585" cy="134" r="18" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
+    <text x="585" y="139" fill="#C7D2FE" font-size="13" font-weight="700">03</text>
+    <text x="585" y="175" fill="#F8FAFC" font-size="15" font-weight="700">Gesture Engine</text>
+    <text x="585" y="199" fill="#94A3B8" font-size="12">Pinch Hysteresis + Buffer</text>
+    <text x="585" y="218" fill="#94A3B8" font-size="12">Cooldowns &amp; Mappings</text>
+    <text x="585" y="244" fill="#818CF8" font-size="11" font-weight="600">gestures/recognizer.py</text>
+
+    <!-- 04 -->
+    <rect x="712" y="102" width="198" height="162" rx="16" fill="#0F172A" stroke="#A855F7" stroke-width="1.8"/>
+    <circle cx="811" cy="134" r="18" fill="#2E1065" stroke="#A855F7" stroke-width="2"/>
+    <text x="811" y="139" fill="#E9D5FF" font-size="13" font-weight="700">04</text>
+    <text x="811" y="175" fill="#F8FAFC" font-size="15" font-weight="700">Drawing &amp; Shapes</text>
+    <text x="811" y="199" fill="#94A3B8" font-size="12">One Euro / Kalman Filter</text>
+    <text x="811" y="218" fill="#94A3B8" font-size="12">Auto Shape Correction</text>
+    <text x="811" y="244" fill="#A855F7" font-size="11" font-weight="600">drawing/ + shapes/</text>
+
+    <!-- 05 -->
+    <rect x="938" y="102" width="198" height="162" rx="16" fill="#0F172A" stroke="#EC4899" stroke-width="1.8"/>
+    <circle cx="1037" cy="134" r="18" fill="#500724" stroke="#EC4899" stroke-width="2"/>
+    <text x="1037" y="139" fill="#FBCFE8" font-size="13" font-weight="700">05</text>
+    <text x="1037" y="175" fill="#F8FAFC" font-size="15" font-weight="700">FX &amp; Camera Modes</text>
+    <text x="1037" y="199" fill="#94A3B8" font-size="12">7 Particle/Glow Effects</text>
+    <text x="1037" y="218" fill="#94A3B8" font-size="12">7 Real-Time Filters</text>
+    <text x="1037" y="244" fill="#EC4899" font-size="11" font-weight="600">effects/ + camera_fx/</text>
+
+    <!-- 06 -->
+    <rect x="1164" y="102" width="202" height="162" rx="16" fill="#0F172A" stroke="#4ADE80" stroke-width="1.8"/>
+    <circle cx="1265" cy="134" r="18" fill="#052E16" stroke="#4ADE80" stroke-width="2"/>
+    <text x="1265" y="139" fill="#BBF7D0" font-size="13" font-weight="700">06</text>
+    <text x="1265" y="175" fill="#F8FAFC" font-size="15" font-weight="700">Glassmorphism UI</text>
+    <text x="1265" y="199" fill="#94A3B8" font-size="12">Circular Color Studio</text>
+    <text x="1265" y="218" fill="#94A3B8" font-size="12">3 Themes + Inspector</text>
+    <text x="1265" y="244" fill="#4ADE80" font-size="11" font-weight="600">ui/main_window.py</text>
+  </g>
+</svg>
