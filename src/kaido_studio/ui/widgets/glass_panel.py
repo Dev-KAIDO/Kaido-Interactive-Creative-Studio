@@ -14,8 +14,8 @@ class GlassPanel(QtWidgets.QFrame):
         self._shadow_effect: QtWidgets.QGraphicsDropShadowEffect | None = None
         if shadow:
             eff = QtWidgets.QGraphicsDropShadowEffect(self)
-            eff.setBlurRadius(28)
-            eff.setOffset(0, 8)
+            eff.setBlurRadius(16)
+            eff.setOffset(0, 4)
             eff.setColor(QtGui.QColor(0, 0, 0, 145))
             self.setGraphicsEffect(eff)
             self._shadow_effect = eff

@@ -14,6 +14,7 @@ class ToolMode(str, Enum):
     DRAW = "draw"
     ERASER = "eraser"
     SELECT = "select"
+    TRANSFORM = "transform"
     SHAPE_LINE = "shape_line"
     SHAPE_CIRCLE = "shape_circle"
     SHAPE_RECTANGLE = "shape_rectangle"
@@ -29,8 +30,32 @@ class ShapeType(str, Enum):
     RECTANGLE = "rectangle"
     SQUARE = "square"
     CIRCLE = "circle"
+    ELLIPSE = "ellipse"
     TRIANGLE = "triangle"
     POLYGON = "polygon"
+    ARROW = "arrow"
+    CUBE_3D = "cube_3d"
+    PYRAMID_3D = "pyramid_3d"
+    CYLINDER_3D = "cylinder_3d"
+    SPHERE_3D = "sphere_3d"
+
+
+THREE_D_SHAPE_TYPES = frozenset(
+    {
+        ShapeType.CUBE_3D,
+        ShapeType.PYRAMID_3D,
+        ShapeType.CYLINDER_3D,
+        ShapeType.SPHERE_3D,
+    }
+)
+
+
+class BrushStyle(str, Enum):
+    """Stroke & object visual dimension styles."""
+
+    STANDARD = "standard"
+    EXTRUDE_3D = "extrude_3d"
+    NEON_TUBE_3D = "neon_tube_3d"
 
 
 class GestureType(str, Enum):
@@ -54,8 +79,10 @@ class ActionType(str, Enum):
     CURSOR_SELECT = "cursor_select"
     GRAB_MOVE = "grab_move"
     ERASE = "erase"
+    TOGGLE_ERASER = "toggle_eraser"
     TOGGLE_COLOR_PANEL = "toggle_color_panel"
     TOGGLE_EFFECTS = "toggle_effects"
+    TOGGLE_TRANSFORM = "toggle_transform"
     SPIRAL_ENERGY = "spiral_energy"
     CLEAR_CANVAS = "clear_canvas"
     CONFIRM_ACTION = "confirm_action"
@@ -71,6 +98,13 @@ class CameraFilterMode(str, Enum):
     SEPIA = "sepia"
     EDGE_DETECTION = "edge_detection"
     ARTISTIC = "artistic"
+
+
+class DisplayMode(str, Enum):
+    """Workspace display mode separating Camera Feed from Dark Tracking Studio."""
+
+    CAMERA = "camera"
+    DARK_STUDIO = "dark_studio"
 
 
 class EffectType(str, Enum):
@@ -99,6 +133,30 @@ class SmoothingMethod(str, Enum):
     ONE_EURO = "one_euro"
     KALMAN = "kalman"
     MOVING_AVERAGE = "moving_average"
+
+
+class PerformanceProfile(str, Enum):
+    """Runtime speed/quality trade-off profiles."""
+
+    QUALITY = "quality"
+    BALANCED = "balanced"
+    PERFORMANCE = "performance"
+
+
+class HandSide(str, Enum):
+    """Normalized anatomical hand side."""
+
+    RIGHT = "Right"
+    LEFT = "Left"
+    UNKNOWN = "Unknown"
+
+
+class HandRole(str, Enum):
+    """Assigned controller role for a tracked hand."""
+
+    PRIMARY = "primary"
+    SECONDARY = "secondary"
+    NONE = "none"
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,10 +259,31 @@ class TrackedHand:
     thumb_tip: Point2D
     middle_tip: Point2D
     timestamp: float = 0.0
+    role: HandRole = HandRole.NONE
 
     @property
     def extended_count(self) -> int:
         return sum(1 for state in self.finger_states if state)
+
+
+@dataclass(slots=True)
+class HandAssignment:
+    """Deterministic role assignment separating anatomical side from MediaPipe list order."""
+
+    right_hand: TrackedHand | None = None
+    left_hand: TrackedHand | None = None
+    primary_hand: TrackedHand | None = None
+    secondary_hand: TrackedHand | None = None
+    primary_side: str = "Right"
+    secondary_side: str = "Left"
+
+    @property
+    def right_detected(self) -> bool:
+        return self.right_hand is not None
+
+    @property
+    def left_detected(self) -> bool:
+        return self.left_hand is not None
 
 
 @dataclass(slots=True)
@@ -222,6 +301,8 @@ class GestureDecision:
     triggered: bool = False
     hand: TrackedHand | None = None
     label: str = "Idle"
+    hand_side: str = "Unknown"
+    hand_role: HandRole = HandRole.NONE
 
 
 @dataclass(slots=True)
@@ -233,6 +314,8 @@ class DrawingStyle:
     opacity: float = 1.0
     glow: bool = False
     rainbow: bool = False
+    brush_style: BrushStyle = BrushStyle.STANDARD
+    depth_3d: float = 0.0
 
     def effective_color(self) -> RGBAColor:
         alpha = max(0, min(255, int(round(self.color.a * max(0.05, min(1.0, self.opacity))))))
@@ -249,6 +332,9 @@ class FreehandStroke:
     shape_type: ShapeType = ShapeType.FREEHAND
     rotation_deg: float = 0.0
     selected: bool = False
+    tilt_x: float = 20.0
+    tilt_y: float = -26.0
+    depth_3d: float = 0.0
 
 
 @dataclass(slots=True)
@@ -267,6 +353,10 @@ class GeometricShape:
     line_end: Point2D | None = None
     confidence: float = 1.0
     selected: bool = False
+    original_stroke: FreehandStroke | None = None
+    tilt_x: float = 22.0
+    tilt_y: float = -28.0
+    depth_3d: float = 0.0
 
 
 SceneObject = FreehandStroke | GeometricShape
@@ -300,3 +390,33 @@ class FrameMetrics:
     active_particles: int = 0
     object_count: int = 0
     status_message: str = ""
+    right_hand_detected: bool = False
+    left_hand_detected: bool = False
+    primary_side: str = "Right"
+    secondary_side: str = "Left"
+    secondary_gesture: str = "Idle"
+    dark_studio_active: bool = False
+    transform_mode_active: bool = False
+    transform_gesture_active: bool = False
+    transform_scale: float = 1.0
+    transform_rotation_delta: float = 0.0
+    transform_status: str = ""
+    primary_action_label: str = ""
+    secondary_action_label: str = ""
+    right_tracking_lost: bool = False
+    left_tracking_lost: bool = False
+    calibration_phase: str = "idle"
+    calibration_progress: float = 0.0
+    calibration_message: str = ""
+    interaction_hint: str = ""
+    active_hand_label: str = "None"
+    hand_cursor_norm: Point2D | None = None
+    hand_cursor_role: HandRole = HandRole.NONE
+    hand_cursor_hover_label: str = ""
+    hand_cursor_dwell_progress: float = 0.0
+    primary_gesture_key: str = "none"
+    secondary_gesture_key: str = "none"
+    active_tool: str = "draw"
+    selected_object_id: str = ""
+    selected_object_label: str = ""
+    selected_is_3d: bool = False

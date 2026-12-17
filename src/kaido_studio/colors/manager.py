@@ -5,7 +5,7 @@ from __future__ import annotations
 import colorsys
 import math
 
-from kaido_studio.core.models import DrawingStyle, RGBAColor
+from kaido_studio.core.models import BrushStyle, DrawingStyle, RGBAColor
 
 DEFAULT_PRESET_COLORS: tuple[str, ...] = (
     "#38BDF8",  # Sky Cyan
@@ -143,11 +143,22 @@ class ColorManager:
         if len(self.custom_colors) > 12:
             self.custom_colors = self.custom_colors[:12]
 
-    def build_drawing_style(self, glow: bool = False, rainbow: bool = False) -> DrawingStyle:
+    def build_drawing_style(
+        self,
+        glow: bool = False,
+        rainbow: bool = False,
+        brush_style: BrushStyle = BrushStyle.STANDARD,
+        depth_3d: float = 0.0,
+    ) -> DrawingStyle:
+        eff_depth = float(depth_3d)
+        if brush_style != BrushStyle.STANDARD and eff_depth <= 0.001:
+            eff_depth = 0.045
         return DrawingStyle(
             color=self.active_color,
             thickness=self.brush_size,
             opacity=self.opacity,
             glow=glow,
             rainbow=rainbow,
+            brush_style=brush_style,
+            depth_3d=eff_depth,
         )

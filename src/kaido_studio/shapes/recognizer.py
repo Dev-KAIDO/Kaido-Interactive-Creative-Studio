@@ -29,14 +29,22 @@ class ShapeRecognizer:
         confidence_threshold: float = 0.68,
         min_points: int = 6,
         aspect_ratio: float = 16.0 / 9.0,
+        sensitivity: float = 1.0,
+        correction_strength: float = 1.0,
     ) -> None:
         self.confidence_threshold = float(confidence_threshold)
         self.min_points = int(min_points)
         self.aspect_ratio = max(0.25, float(aspect_ratio))
+        self.sensitivity = max(0.5, min(1.5, float(sensitivity)))
+        self.correction_strength = max(0.25, min(1.0, float(correction_strength)))
 
     def set_aspect_ratio(self, width: int, height: int) -> None:
         if width > 0 and height > 0:
             self.aspect_ratio = float(width) / float(height)
+
+    def _finalize_shape(self, shape: GeometricShape, stroke: FreehandStroke) -> GeometricShape:
+        shape.original_stroke = deepcopy(stroke)
+        return shape
 
     def recognize_and_correct(self, stroke: FreehandStroke) -> GeometricShape | None:
         pts = stroke.points
@@ -59,18 +67,30 @@ class ShapeRecognizer:
             return None
 
         end_dist = float(np.hypot(*(iso[-1] - iso[0])))
-        closure_ratio = end_dist / max(diag, 1e-6)
+        closure_diag = end_dist / max(diag, 1e-6)
+        closure_arc = end_dist / max(arc_len, 1e-6)
 
         # 1. Check open straight line first
         line_shape = self._try_recognize_line(stroke, iso, arc_len, end_dist)
         if line_shape is not None and line_shape.confidence >= self.confidence_threshold:
-            return line_shape
+            return self._finalize_shape(line_shape, stroke)
 
-        # 2. Require near-closed path for closed geometric shapes
-        if closure_ratio > 0.44:
+        # 2. Check open directional Arrow (straight shaft + sharp rollback chevron at tip)
+        arrow_shape = self._try_recognize_arrow(stroke, iso, arc_len)
+        if arrow_shape is not None and arrow_shape.confidence >= self.confidence_threshold:
+            return self._finalize_shape(arrow_shape, stroke)
+
+        # 3. Require genuine loop closure along BOTH diagonal and arc length so open curves
+        #    or disconnected lines cannot falsely snap into closed shapes.
+        max_diag_gap = min(0.36, 0.28 + 0.06 * self.sensitivity)
+        max_arc_gap = min(0.16, 0.11 + 0.03 * self.sensitivity)
+        if closure_diag > max_diag_gap or closure_arc > max_arc_gap:
             return None
 
-        return self._try_recognize_closed_shape(stroke, iso, diag)
+        recognized = self._try_recognize_closed_shape(stroke, iso, diag)
+        if recognized is not None:
+            return self._finalize_shape(recognized, stroke)
+        return None
 
     def _try_recognize_line(
         self,
@@ -97,10 +117,13 @@ class ShapeRecognizer:
         max_dev_ratio = float(np.max(perp)) / v_norm
         rms_dev_ratio = float(np.sqrt(np.mean(perp**2))) / v_norm
 
-        if max_dev_ratio > 0.09 or rms_dev_ratio > 0.045:
+        tol_scale = 0.75 + 0.35 * self.sensitivity
+        if max_dev_ratio > 0.09 * tol_scale or rms_dev_ratio > 0.045 * tol_scale:
             return None
 
-        confidence = max(0.0, min(1.0, 0.55 * straightness + 0.45 * (1.0 - rms_dev_ratio / 0.05)))
+        confidence = max(
+            0.0, min(1.0, 0.55 * straightness + 0.45 * (1.0 - rms_dev_ratio / (0.05 * tol_scale)))
+        )
         if confidence < self.confidence_threshold:
             return None
 
@@ -129,6 +152,90 @@ class ShapeRecognizer:
             line_start=start_norm,
             line_end=end_norm,
             confidence=confidence,
+        )
+
+    def _try_recognize_arrow(
+        self,
+        stroke: FreehandStroke,
+        iso: np.ndarray,
+        arc_len: float,
+    ) -> GeometricShape | None:
+        """Recognize single-stroke open arrows: straight shaft + rollback chevron head at tip."""
+        if len(iso) < 8:
+            return None
+        p0 = iso[0]
+        dists_from_start = np.hypot(iso[:, 0] - p0[0], iso[:, 1] - p0[1])
+        tip_idx = int(np.argmax(dists_from_start))
+        if tip_idx < 3 or tip_idx >= len(iso) - 2:
+            return None
+
+        shaft = iso[: tip_idx + 1]
+        head_tail = iso[tip_idx:]
+        shaft_end_dist = float(dists_from_start[tip_idx])
+        if shaft_end_dist < 0.09:
+            return None
+        shaft_diffs = np.diff(shaft, axis=0)
+        shaft_arc = float(np.sum(np.hypot(shaft_diffs[:, 0], shaft_diffs[:, 1])))
+        shaft_straightness = shaft_end_dist / max(shaft_arc, 1e-6)
+        if shaft_straightness < 0.85:
+            return None
+
+        # Verify shaft itself stays close to a straight line
+        v = shaft[-1] - p0
+        unit = v / shaft_end_dist
+        rel_shaft = shaft - p0
+        perp = np.abs(rel_shaft[:, 0] * unit[1] - rel_shaft[:, 1] * unit[0])
+        if float(np.max(perp)) / shaft_end_dist > 0.11:
+            return None
+
+        # Head suffix must turn sharply backward (dot < -0.25 with shaft direction) and remain small
+        head_vec = head_tail[-1] - shaft[-1]
+        head_dist = float(np.hypot(head_vec[0], head_vec[1]))
+        if head_dist < 0.025 or head_dist > shaft_end_dist * 0.58:
+            return None
+        head_unit = head_vec / max(head_dist, 1e-6)
+        cos_turn = float(np.dot(unit, head_unit))
+        if cos_turn > -0.25:
+            return None
+
+        # Prevent flat loops / triangles whose endpoints end right back at p0
+        if float(np.hypot(*(iso[-1] - p0))) < shaft_end_dist * 0.35:
+            return None
+
+        conf = max(
+            0.0,
+            min(
+                1.0,
+                0.55 * shaft_straightness + 0.45 * min(1.0, (-cos_turn) / 0.85),
+            ),
+        )
+        if conf < self.confidence_threshold:
+            return None
+
+        # Construct clean symmetric arrowhead wings oriented opposite to normalized shaft direction
+        tail_pt = Point2D(float(p0[0] / self.aspect_ratio), float(p0[1]))
+        tip_pt = Point2D(float(shaft[-1][0] / self.aspect_ratio), float(shaft[-1][1]))
+        head_len = max(0.032, min(shaft_end_dist * 0.32, 0.095))
+        back = -unit
+        perp_v = np.array([-back[1], back[0]])
+        wing_l_iso = shaft[-1] + back * head_len + perp_v * (head_len * 0.62)
+        wing_r_iso = shaft[-1] + back * head_len - perp_v * (head_len * 0.62)
+        wl_pt = Point2D(float(wing_l_iso[0] / self.aspect_ratio), float(wing_l_iso[1]))
+        wr_pt = Point2D(float(wing_r_iso[0] / self.aspect_ratio), float(wing_r_iso[1]))
+        all_pts = [tail_pt, tip_pt, wl_pt, wr_pt]
+        xs = [p.x for p in all_pts]
+        ys = [p.y for p in all_pts]
+        center = Point2D((min(xs) + max(xs)) * 0.5, (min(ys) + max(ys)) * 0.5)
+        return GeometricShape(
+            shape_type=ShapeType.ARROW,
+            center=center,
+            width=max(0.02, max(xs) - min(xs)),
+            height=max(0.02, max(ys) - min(ys)),
+            style=deepcopy(stroke.style),
+            vertices=all_pts,
+            line_start=tail_pt,
+            line_end=tip_pt,
+            confidence=conf,
         )
 
     def _try_recognize_closed_shape(
@@ -173,9 +280,13 @@ class ShapeRecognizer:
         # from curved circles (which require >=7 vertices at fine epsilon).
         fine_approx = cv2.approxPolyDP(hull, 0.022 * hull_perim, True)
 
-        # Circle classification when contour is curved (>=7 fine vertices) or strongly circular
+        # Circle vs Ellipse classification when contour is curved (>=7 fine vertices)
         is_curved = len(fine_approx) >= 7
-        if is_curved and radial_cv < 0.145 and circularity > 0.76:
+        if (
+            is_curved
+            and radial_cv < 0.145 * (0.85 + 0.25 * self.sensitivity)
+            and circularity > 0.76
+        ):
             circle_conf = max(
                 0.0,
                 min(1.0, 0.55 * (1.0 - radial_cv / 0.22) + 0.45 * min(1.0, circularity / 0.92)),
@@ -190,6 +301,11 @@ class ShapeRecognizer:
                     style=deepcopy(stroke.style),
                     confidence=circle_conf,
                 )
+
+        if is_curved and len(cnt) >= 6:
+            ellipse_shape = self._try_recognize_ellipse(stroke, cnt, pts_px, scale, hull_area)
+            if ellipse_shape is not None and ellipse_shape.confidence >= self.confidence_threshold:
+                return ellipse_shape
 
         best_approx = None
         for eps_factor in (0.032, 0.042, 0.055):
@@ -347,6 +463,56 @@ class ShapeRecognizer:
             height=max(ys) - min(ys),
             style=deepcopy(stroke.style),
             vertices=verts_norm,
+            confidence=conf,
+        )
+
+    def _try_recognize_ellipse(
+        self,
+        stroke: FreehandStroke,
+        cnt: np.ndarray,
+        pts_px: np.ndarray,
+        scale: float,
+        hull_area: float,
+    ) -> GeometricShape | None:
+        """Recognize elongated smooth oval strokes cleanly as rotated ELLIPSE shapes."""
+        if len(cnt) < 6:
+            return None
+        try:
+            (ecx, ecy), (ew, eh), angle = cv2.fitEllipse(cnt)
+        except cv2.error:
+            return None
+        if ew < 8.0 or eh < 8.0:
+            return None
+        axis_ratio = min(ew, eh) / max(ew, eh)
+        if axis_ratio < 0.26 or axis_ratio >= 0.84:
+            return None
+
+        ellipse_area = math.pi * (ew * 0.5) * (eh * 0.5)
+        area_match = min(hull_area, ellipse_area) / max(hull_area, ellipse_area, 1e-6)
+        if area_match < 0.80:
+            return None
+
+        # Verify contour points follow fitted ellipse perimeter closely
+        rad = math.radians(angle)
+        ca, sa = math.cos(rad), math.sin(rad)
+        dx = pts_px[:, 0] - ecx
+        dy = pts_px[:, 1] - ecy
+        lx = dx * ca + dy * sa
+        ly = -dx * sa + dy * ca
+        rx_h, ry_h = max(ew * 0.5, 1.0), max(eh * 0.5, 1.0)
+        norm_r = np.hypot(lx / rx_h, ly / ry_h)
+        radial_err = float(np.sqrt(np.mean((norm_r - 1.0) ** 2)))
+        if radial_err > 0.135:
+            return None
+
+        conf = max(0.0, min(1.0, 0.5 * area_match + 0.5 * max(0.0, 1.0 - radial_err / 0.18)))
+        return GeometricShape(
+            shape_type=ShapeType.ELLIPSE,
+            center=Point2D((ecx / scale) / self.aspect_ratio, ecy / scale),
+            width=float((ew / scale) / self.aspect_ratio),
+            height=float(eh / scale),
+            rotation_deg=float(angle),
+            style=deepcopy(stroke.style),
             confidence=conf,
         )
 

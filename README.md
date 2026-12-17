@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="./assets/app-icon.svg" alt="Kaido Interactive Creative Studio Icon" width="96" height="96">
+
+<br>
+
 <img src="./assets/hero-banner.svg" alt="Kaido Interactive Creative Studio Hero Banner" width="100%">
 
 <br><br>
@@ -8,229 +12,254 @@
 [![PySide6](https://img.shields.io/badge/UI-PySide6%20Glassmorphism-41CD52?style=for-the-badge&logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![OpenCV](https://img.shields.io/badge/Vision-OpenCV%204.11%2B-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 [![MediaPipe](https://img.shields.io/badge/Tracking-MediaPipe%20Hands-0097A7?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/mediapipe)
-[![Tests](https://img.shields.io/badge/Pytest-21%20Passed-16A34A?style=for-the-badge&logo=pytest&logoColor=white)](#-testing--verification)
+[![Platform](https://img.shields.io/badge/Windows-Standalone%20EXE-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-windows-executable-build)
+[![Tests](https://img.shields.io/badge/Pytest-68%20Passed-16A34A?style=for-the-badge&logo=pytest&logoColor=white)](#-testing--verification)
 [![Lint](https://img.shields.io/badge/Ruff-Clean-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)](#-testing--verification)
 
-<h3>🎨 A Real-Time Hand-Gesture Creative Studio — Smart Air Drawing, Shape AI, Particle VFX, Camera Filters &amp; Glassmorphism UI</h3>
+<br>
 
-<p>
-  <a href="#-live-studio-showcase">🖼️ Screenshots</a> ·
-  <a href="#-hand-gesture-controls">🖐️ Gestures</a> ·
-  <a href="#-smart-drawing--shape-ai">📐 Shape AI &amp; VFX</a> ·
-  <a href="#-modular-architecture">🧱 Architecture</a> ·
-  <a href="#-quick-start">🚀 Quick Start</a> ·
-  <a href="#-keyboard-shortcuts">⌨️ Shortcuts</a>
-</p>
+**Draw in mid-air with both hands. Sculpt lit 3D geometry. Manipulate your canvas in real time inside a Dark Glassmorphism desktop studio powered by MediaPipe Hands, OpenCV, NumPy, and PySide6.**
+
+[Quick Start](#-quick-start) • [Live Showcase](#-live-studio-showcase) • [3D & Dual-Hand Engine](#-key-capabilities) • [Gesture Guide](#-hand-gestures--interactions) • [Architecture](#-modular-architecture) • [Windows Build](#-windows-executable-build)
 
 </div>
 
 ---
 
-> [!IMPORTANT]
-> **From Experimental Scripts to a Unified Desktop Studio:** This repository transforms four standalone OpenCV scripts (preserved intact in [`legacy/`](./legacy)) into an engineered, thread-safe, 11-subsystem PySide6 + Computer Vision creative studio with zero external config dependencies (`stdlib dataclasses`).
+## ✨ Live Studio Showcase
 
----
+> All captures below are rendered directly from the live **PySide6 + OpenCV + MediaPipe** desktop compositor across Dark Studio, themes, 3D lighting, and dual-hand Transform telemetry.
 
-## 🖼️ Live Studio Showcase
+<div align="center">
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <strong>Dark Glass Theme + Color Studio</strong><br><br>
-      <img src="./assets/screenshots/studio-dark-glass.png" alt="Kaido Creative Studio Dark Glass Theme with Circular Color Wheel" width="100%">
-      <sub>Floating Circular HSV Wheel • Neon Glow • Rasengan Vortex • Live Hand Skeleton</sub>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/studio-3d-dark-studio.png" alt="Dark Tracking Studio with 3D Shapes and Dual Hand Skeletons" width="100%">
+      <br>
+      <sub><b>🌑 Dark Tracking Studio + 3D Geometry</b><br>Pure <code>#000000</code> workspace • Dual 21-landmark skeletons • Sphere, Cube, Pyramid &amp; Neon Tube 3D</sub>
     </td>
-    <td align="center" width="33%">
-      <strong>Light Glass Theme + Effects Inspector</strong><br><br>
-      <img src="./assets/screenshots/studio-light-glass.png" alt="Kaido Creative Studio Light Glass Theme with Effects Inspector" width="100%">
-      <sub>Frosted Alabaster Glass • Per-Effect Parameter Controls • Smart Selection Handles</sub>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/studio-dark-glass.png" alt="Dark Glass Theme with Color Studio and 3D Primitives" width="100%">
+      <br>
+      <sub><b>🎨 Dark Glass + Radial Color Studio</b><br>Glassmorphic HUD • Circular Color Studio • 2-row Quick Selection Bar • Phong-shaded 3D</sub>
     </td>
-    <td align="center" width="33%">
-      <strong>Neon Cyber Theme + Camera FX</strong><br><br>
-      <img src="./assets/screenshots/studio-neon-cyber.png" alt="Kaido Creative Studio Neon Cyber Theme with Camera Visual Modes" width="100%">
-      <sub>Cyber Magenta Accents • 7 Camera Visual Modes • Mirror &amp; HUD Toggles</sub>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/studio-light-glass.png" alt="Light Glass Theme with Flipped 3D Arrow and FX Inspector" width="100%">
+      <br>
+      <sub><b>❄️ Light Glass Theme + FX Inspector</b><br>Adaptive frosted UI • Flipped Extrude 3D Arrow &amp; Sphere • Real-time FX controls</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/screenshots/studio-neon-cyber.png" alt="Neon Cyber Theme with Two-Hand 6-DOF Transform Mode" width="100%">
+      <br>
+      <sub><b>⚡ Neon Cyber + Two-Hand Transform</b><br>Live 6-DOF dual-hand connector • Live Scale, Roll &amp; 3D Orbit telemetry • Cam FX panel</sub>
     </td>
   </tr>
 </table>
 
----
-
-## 🖐️ Hand Gesture Controls
-
-<div align="center">
-  <img src="./assets/gesture-cheatsheet.svg" alt="Hand Gesture Controls Cheat Sheet" width="100%">
 </div>
-
-<details>
-<summary><strong>🎛️ Interactive Gesture Engineering Details (Calibration, Stabilization &amp; Remapping)</strong></summary>
-<br>
-
-| Gesture | Pose Signature | Default Action | Stability Guard |
-|---|---|---|---|
-| **Draw** | Index finger extended only | Smart Air Drawing (or Eraser if Eraser tool active) | Entry debounce + immediate raw-exit stops stray end hooks |
-| **Hover / Select** | Index + Middle extended | Pointer cursor &amp; shape selection hover | Temporal stabilization frames (`default: 3`) |
-| **Pinch / Grab** | Thumb tip + Index tip pinched | Move, resize, rotate shapes &amp; click floating UI | Palm-scale normalized hysteresis (`enter 0.38 / exit 0.52`) |
-| **Erase** | Closed fist (all 5 curled) | Spatial segment-splitting eraser | Single grouped Undo step per continuous erase session |
-| **Color Studio** | 3 fingers (Index + Middle + Ring) | Toggle Floating Glass Color Studio | Rising-edge one-shot trigger + cooldown (`0.85s`) |
-| **Effects Switch** | 4 fingers (no Thumb) | Master Visual Effects toggle | Rising-edge one-shot trigger + cooldown (`0.85s`) |
-| **Open Palm** | All 5 fingers spread | Swirling Spiral Vortex Energy *(or Hold-to-Clear if remapped)* | Configurable hold timer (`1.4s`) prevents accidental wipes |
-
-All finger checks are **orientation-invariant** (radial distance + joint cosine alignment) and **handedness-agnostic** (Left/Right/mirrored safe), and every mapping can be customized live in the **Gestures** tab.
-
-</details>
 
 ---
 
-## 📐 Smart Drawing, Shape AI & Visual Effects
+## 🚀 Key Capabilities
 
-<div align="center">
-  <img src="./assets/shapes-and-effects.svg" alt="Smart Shape Correction, 7 Visual Effects, and 7 Camera Visual Modes" width="100%">
-</div>
-
-### Key Capabilities at a Glance
-
-| Domain | Highlights |
+| System | Highlights |
 |---|---|
-| **Stroke Smoothing** | Switch live between **One Euro Filter** (velocity-adaptive: smooth at rest, zero lag on fast sweeps), **2D Kalman Filter**, and **Moving Average**. |
-| **Smart Shape AI** | Isotropic aspect-aware OpenCV contour recognition snaps rough **Lines**, **Circles**, **Triangles**, **Squares**, **Rectangles**, and **Convex Polygons** while preserving expressive freehand waves. |
-| **Shape Manipulation** | Select any shape or stroke to **Move**, **Resize** via corner handles, **Rotate** via top stem, **Recolor / Restyle**, or **Delete** with full **Undo / Redo** (`60` snapshots). |
-| **7 Real-Time VFX** | Bounded particle pool (`maxlen=600`) with $\Delta t$ physics: **Particle Trail**, **Neon Glow** (half-res bloom), **Rainbow Trail**, **Magic Aura**, **Spiral Particles**, **Light Trails**, and **Kinetic Hand Burst**. |
-| **7 Camera Modes** | **Natural**, **Black &amp; White**, **Grayscale**, **Negative**, **Sepia**, **Edge Detection**, and **Artistic Paint** with adjustable mix intensity — computed separately from hand tracking. |
-| **Advanced Color Studio** | Anti-aliased circular HSV color wheel with live center preview, RGB mixer, Brightness/Opacity/Brush sliders, 16 presets, pinned favorites, custom picker, and hand-pinch picking. |
+| **👐 Dual-Hand Control Architecture** | Simultaneous 2-hand 21-landmark tracking via MediaPipe Hands with mirror-aware `HandAssignmentManager`, swappable Primary/Secondary roles, independent per-hand gesture mappings, and optional Hand Calibration wizard (`tracking/calibration.py`). |
+| **🧊 3D Creative Studio** | True perspective-projected & Phong/faceted-lit 3D geometry (**Cube 3D**, **Sphere 3D**, **Pyramid 3D**, **Cylinder 3D**), plus **Extrude 3D** and **Neon Tube 3D** dimensional stroke brushes (`drawing/render_3d.py`) alongside smart 2D geometric shape auto-correction. |
+| **🪄 Smart Air Drawing & Precision** | Adaptive **One Euro Filter** smoothing, **Mirror Symmetry (`K`)**, automatic recognition & geometric correction for `Line`, `Rectangle`, `Square`, `Circle`, `Ellipse`, `Triangle`, `Polygon`, and `Arrow`, plus object Resize (`+`/`-`), Horizontal/Vertical Flip (`H`/`F`), Z-Order Layers (`PgUp`/`PgDown`), Duplicate (`Ctrl+D`), and single-commit Undo/Redo. |
+| **🌀 6-DOF Two-Hand Transform Mode** | Dedicated spatial mode (`T` / `4`) combining midpoint translation, proportional distance scaling, roll rotation, and real-time 3D pitch/yaw tilting—with flicker-grace tracking protection so brief occlusions never cause jumps. |
+| **🌑 Dark Tracking Studio (`D`)** | Privacy-first pure `#000000` canvas that keeps MediaPipe tracking active internally while hiding the raw camera feed and rendering smooth dual-hand skeletons, strokes, 3D objects, and particle FX. |
+| **🎇 Real-Time Particle FX & Cam Filters** | 7 composable effects (**Particle Trail**, **Neon Glow**, **Rainbow Trail**, **Magic Aura**, **Spiral Particles**, **Light Trails**, **Hand Aura**) paired with 7 camera filters (**Natural**, **Black & White**, **Grayscale**, **Negative**, **Sepia**, **Edge Detection**, **Artistic**). |
+| **🪟 Glassmorphism Design & Speed** | 3 unified Glassmorphism themes (**Dark Glass**, **Light Glass**, **Neon Cyber**), compact 2-row Selection Action Bar, custom app icon (`assets/app-icon.svg`), UI-excluded vector/effect compositing, static layer caching, and **Quality / Balanced / Performance** runtime profiles. |
 
 ---
 
-## 🧱 Modular Architecture
+## 👋 Hand Gestures & Interactions
 
 <div align="center">
-  <img src="./assets/architecture-pipeline.svg" alt="Kaido Creative Studio Real-Time Architecture Pipeline" width="100%">
+<img src="./assets/gesture-cheatsheet.svg" alt="Hand Gesture Cheatsheet" width="100%">
 </div>
 
-<details>
-<summary><strong>🗺️ Explore Live Mermaid Architecture Graph &amp; Package Layout</strong></summary>
 <br>
 
-```mermaid
-flowchart LR
-    CAM["CameraManager (CAP_DSHOW / Demo Fallback)"] --> W["CameraWorker (QThread)"]
-    W --> RAW["Unfiltered BGR Frame"]
-    RAW --> HT["HandTracker (21 Normalized Landmarks)"]
-    HT --> GR["GestureRecognizer (Hysteresis + Cooldown)"]
-    GR --> ENG["StudioEngine (Thread-Safe Orchestrator)"]
-    RAW --> CFX["CameraFilterPipeline (7 Visual Modes)"]
-    ENG --> DRW["DrawingScene (One Euro + Cached BGRA)"]
-    ENG --> SHP["ShapeRecognizer &amp; ShapeManipulator"]
-    CFX --> COMP["Alpha &amp; Additive Compositor"]
-    DRW --> COMP
-    SHP --> COMP
-    COMP --> VFX["EffectsEngine (600-Particle Pool)"]
-    VFX --> UI["PySide6 MainWindow (Glassmorphism + 3 Themes)"]
-```
+- **Customizable Role & Gesture Mapping**: Open **Inspector → Hands** to assign Primary/Secondary roles, swap left/right dominance, calibrate pinch/smoothing sensitivity, or customize gesture-to-action rules per hand.
+- **Anti-Flicker Stabilization**: Temporal stability framing, pinch release hysteresis, per-command cooldowns, and gesture conflict guards prevent accidental mode switching or stray strokes.
+
+---
+
+## 🔷 Intelligent Shapes & Visual Effects
+
+<div align="center">
+<img src="./assets/shapes-and-effects.svg" alt="Smart Shapes and Visual Effects Gallery" width="100%">
+</div>
+
+---
+
+## 🏗️ Modular Architecture
+
+The legacy monolithic prototypes were refactored into an off-UI threaded PySide6 + OpenCV engine with strict separation of concerns, Pydantic-validated persistent JSON settings, rotating diagnostics, and dirty-region vector/effect caching:
+
+<div align="center">
+<img src="./assets/architecture-pipeline.svg" alt="Modular 6-Stage Real-Time Pipeline" width="100%">
+</div>
+
+### Package Layout
 
 ```text
-├── main.py                              # Application entry point
-├── pyproject.toml                       # Build, pytest, and ruff configuration
-├── requirements.txt                     # Runtime & dev dependencies
-├── assets/                              # Hero SVG banners, diagrams & live screenshots
-├── docs/
-│   └── TECHNICAL_ASSESSMENT_AND_ARCHITECTURE.md
-├── legacy/                              # Original experimental scripts preserved untouched
-│   ├── air_drawing.py
-│   ├── classHand.py
-│   ├── drawForFingers.py
-│   └── rasngan.py
+Creative Studio/
+├── main.py                                  # Desktop entry point, CLI flags (--smoke-ms, --log-level), app icon wiring
+├── pyproject.toml                           # PEP 621 package metadata, dependencies & Ruff rules
+├── requirements.txt                         # Minimal runtime dependency list
+├── assets/
+│   ├── app-icon.svg & app-icon.png          # Custom obsidian-glass 3D cube & neon stroke app icon (512x512)
+│   ├── hero-banner.svg                      # Project showcase banner
+│   ├── architecture-pipeline.svg            # 6-stage pipeline diagram
+│   ├── gesture-cheatsheet.svg               # Default dual-hand gesture guide
+│   ├── shapes-and-effects.svg               # Shape correction & FX overview
+│   └── screenshots/                         # Live rendered Dark Glass, Dark Studio 3D, Light Glass & Neon Cyber captures
+├── packaging/
+│   ├── kaido_icon.ico                       # Multi-resolution Windows executable icon (16px–256px)
+│   ├── kaido_studio.spec                    # PyInstaller --onedir Windows bundle specification
+│   └── build_windows.ps1                    # Automated Windows executable build script
 ├── src/kaido_studio/
-│   ├── core/                            # Domain models, EventBus & StudioEngine
-│   ├── config/                          # Stdlib dataclass settings & JSON persistence
-│   ├── camera/                          # CameraManager, SyntheticFrameSource & QThread worker
-│   ├── tracking/                        # MediaPipe HandTracker & orientation-safe fingers
-│   ├── gestures/                        # Stabilized GestureRecognizer, hysteresis & cooldowns
-│   ├── drawing/                         # One Euro / Kalman / EMA filters & DrawingScene
-│   ├── shapes/                          # Contour shape recognition & interactive manipulation
-│   ├── effects/                         # Bounded particle engine & 7 visual effects
-│   ├── camera_fx/                       # 7 modular camera visual modes
-│   ├── colors/                          # ColorManager & circular HSV wheel math
-│   └── ui/                              # PySide6 ThemeManager, SVG icons, MainWindow & Glass widgets
-└── tests/                               # 21 automated unit, integration & PySide6 GUI tests
+│   ├── core/                                # StudioEngine orchestrator, Cursor, Audio cues, Models, Logging & Events
+│   ├── camera/                              # OpenCV capture manager (DSHOW/fallback) & QThread CameraWorker
+│   ├── tracking/                            # MediaPipe Hands dual-hand tracker, assignment & calibration engine
+│   ├── gestures/                            # Pinch hysteresis, temporal buffering & DualHandGestureCoordinator
+│   ├── drawing/                             # Vector Scene canvas, One Euro/Kalman smoothing & 3D mesh/extrude renderer
+│   ├── shapes/                              # Contour recognizer, geometric autocorrector & hit-test manipulator
+│   ├── transform/                           # Two-hand 6-DOF Transform controller (translate, scale, roll, yaw/pitch)
+│   ├── effects/                             # Particle emitter, Neon Glow, Rainbow, Magic Aura, Spiral & Light Trails
+│   ├── camera_fx/                           # Modular 7-mode OpenCV camera filter pipeline
+│   ├── colors/                              # Color palette studio manager & harmony presets
+│   ├── dark_studio/                         # Pure #000000 Dark Studio frame & smoothed hand skeleton renderer
+│   ├── config/                              # Pydantic settings schema, migrations & atomic persistence
+│   └── ui/                                  # MainWindow, QSS Glassmorphism themes, vector icons & floating widgets
+└── tests/                                   # 15 pytest suites covering tracking, dual-hand, 3D, transform, perf & UI
 ```
-
-</details>
-
-<details>
-<summary><strong>🔍 Legacy Scripts Audit — What Changed from <code>legacy/</code> to v1.0</strong></summary>
-<br>
-
-| Legacy Script | Limitation Fixed in Kaido Creative Studio |
-|---|---|
-| `legacy/classHand.py` | Replaced brittle `tip.y < pip.y` and left/right-broken thumb checks with orientation-invariant radial/cosine checks, palm-scale normalization, handedness metadata, and `close()` teardown. |
-| `legacy/drawForFingers.py` | Eliminated hardcoded `1280x720` crashes on `640x480` cams, fixed the `not fingers[1]` operator-precedence bug, replaced threshold-50 black masking with true BGRA alpha compositing, and added One Euro smoothing + Undo/Redo. |
-| `legacy/air_drawing.py` | Replaced `O(N)` per-frame flat line list with a dirty-flagged cached raster layer + spatial segment-splitting eraser, normalized pinch thresholds by palm scale, and added stabilization + cooldowns to prevent accidental wipes. |
-| `legacy/rasngan.py` | Generalized the palm-centered vortex into a delta-time, bounded (`maxlen=600`), multi-arm configurable effect inside an extensible 7-effect engine. |
-
-See [docs/TECHNICAL_ASSESSMENT_AND_ARCHITECTURE.md](./docs/TECHNICAL_ASSESSMENT_AND_ARCHITECTURE.md) for the complete engineering analysis.
-
-</details>
 
 ---
 
-## 🚀 Quick Start
+## ⚡ Quick Start
+
+### Prerequisites
+- **Python 3.10 or 3.11** (Windows, macOS, or Linux desktop)
+- **Webcam** (optional for headless smoke runs or unit tests; recommended `1280×720` for live creative interaction)
 
 ### 1. Clone & Install
 
-```powershell
+```bash
 git clone https://github.com/Dev-KAIDO/Kaido-Interactive-Creative-Studio.git
-cd Kaido-Interactive-Creative-Studio
-python -m pip install -r requirements.txt
+cd "Kaido-Interactive-Creative-Studio"
+
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+pip install -e .
 ```
 
-### 2. Launch the Studio
+### 2. Launch the Application
 
-```powershell
+```bash
 python main.py
 ```
 
-> [!TIP]
-> **No webcam connected?** The studio automatically transitions into an animated **Studio Demo Backdrop** with full mouse drawing, shape stamping, color wheel, themes, and one-click **Retry Camera** recovery.
+#### Useful Runtime Options
+
+```bash
+# Quick headless/GUI startup self-check (auto-exits after 3000 ms)
+python main.py --smoke-ms 3000 --log-level INFO
+
+# Select a specific camera index or disable audio cues
+python main.py --camera 1 --no-audio
+```
+
+---
+
+## 📦 Windows Executable Build
+
+A reproducible PyInstaller packaging workflow bundles `main.py`, the custom multi-resolution **Kaido Studio icon** (`packaging/kaido_icon.ico`), MediaPipe Hands model resources, OpenCV binaries, and PySide6 plugins into a standalone `--onedir` desktop build:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build_windows.ps1 -Clean
+```
+
+Or specify a particular Python 3.10/3.11 interpreter:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\build_windows.ps1 -PythonExe "C:\Path\To\Python311\python.exe" -Clean
+```
+
+Output executable:
+
+```text
+dist\KaidoCreativeStudio\KaidoCreativeStudio.exe
+```
+
+Smoke-test the compiled `.exe`:
+
+```powershell
+Start-Process -FilePath ".\dist\KaidoCreativeStudio\KaidoCreativeStudio.exe" -ArgumentList "--smoke-ms","4500","--log-level","INFO" -Wait -PassThru
+```
+
+Diagnostic logs are stored cleanly in `%USERPROFILE%\.kaido_creative_studio\logs\kaido_studio.log` (never uploaded or committed).
 
 ---
 
 ## ⌨️ Keyboard Shortcuts
 
-<details>
-<summary><strong>Show Full Keyboard &amp; Mouse Shortcut Map</strong></summary>
-<br>
-
 | Shortcut | Action |
 |---|---|
-| `1` / `2` / `3` | Switch to **Smart Draw** / **Eraser** / **Select &amp; Transform** |
+| `B` / `1` | Switch to **Smart Draw** |
+| `E` / `2` | Switch to **Eraser** |
+| `V` / `3` | Switch to **Select Object** |
+| `T` / `4` | Switch to **Two-Hand Transform** |
+| `G` | Cycle **3D Brush Style** (`Standard` → `Extrude 3D` → `Neon Tube 3D`) |
+| `K` | Toggle **Mirror Symmetry Drawing** |
+| `D` | Toggle **Dark Tracking Studio** |
 | `C` | Toggle Floating **Color Studio** |
-| `E` | Toggle **Visual Effects Engine** |
+| `X` or `Ctrl+Shift+E` | Toggle **Visual Effects Engine** |
 | `M` | Cycle **Camera Visual Modes** |
-| `Ctrl+Z` / `Ctrl+Shift+Z` (`Ctrl+Y`) | **Undo** / **Redo** |
-| `Delete` | Delete selected shape or stroke |
-| `Ctrl+S` | Export artwork as **PNG** |
-| `Ctrl+/` | Collapse / Expand **Studio Inspector** |
-| `F11` | Toggle Fullscreen |
-| `Escape` | Close Color Studio or clear selection |
-
-</details>
+| `H` / `F` | **Flip Selected Object** Horizontally / Vertically |
+| `+` (`=`) / `-` | Increase / Decrease **Selected Object Size** (or Brush Width) |
+| `[` / `]` | Rotate **Selected Object** `-15°` / `+15°` |
+| `R` | Reset **Selected Object Orientation & Flip** |
+| `Arrow Keys` / `Shift+Arrows` | Nudge **Selected Object** smoothly |
+| `PgUp` / `PgDown` | Bring **Selected Object** Forward / Send Backward |
+| `Ctrl+D` | Duplicate **Selected Object** |
+| `Delete` | Delete **Selected Object** |
+| `Ctrl+Z` / `Ctrl+Y` (`Ctrl+Shift+Z`) | **Undo** / **Redo** |
+| `Ctrl+S` | Export **Studio Snapshot (PNG)** |
+| `Ctrl+/` | Collapse / Expand **Right Studio Inspector** |
+| `F11` | Toggle **Fullscreen Mode** |
+| `Esc` | Cancel active gesture / clear selection |
 
 ---
 
-## ✅ Testing & Verification
+## 🧪 Testing & Verification
 
-Run the automated test suite and linter (compatible with both **Python 3.10** and **Python 3.11**):
+The project enforces strict formatting, linting, stability, 3D rendering, dual-hand coordination, and GUI regression coverage across **Python 3.10 & 3.11**:
 
-```powershell
-python -m pytest -v
+```bash
+# Run formatting & lint verification
+python -m ruff format --check src tests main.py
 python -m ruff check src tests main.py
-```
 
-- **21 automated tests** covering core config & corrupt-JSON recovery, camera fallback & mirroring, orientation-invariant hand landmarks, One Euro / Kalman / EMA smoothing, spatial eraser splitting, isotropic shape recognition & manipulation, gesture debouncing & hysteresis, bounded particle lifecycle & all 7 effects, all 7 camera filters, circular color wheel math, full `StudioEngine` integration, PySide6 `MainWindow` widget interactions, Dark/Light theme grab verification, and `CameraWorker` threading.
-- **Ruff static check**: zero lint or formatting errors.
+# Run complete automated pytest suite
+python -m pytest -v
+```
 
 ---
 
 <div align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/Dev-KAIDO"><strong>Dev-KAIDO</strong></a> · Engineered with Python, PySide6, OpenCV &amp; MediaPipe</sub>
+
+Built with ❤️ and Computer Vision by **[Dev-KAIDO](https://github.com/Dev-KAIDO)**
+
 </div>

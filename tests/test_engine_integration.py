@@ -60,12 +60,8 @@ def test_studio_engine_end_to_end_hand_drawing_shape_and_export(tmp_path: Path) 
     blank = np.zeros((360, 640, 3), dtype=np.uint8)
     for i in range(36):
         ang = (2.0 * math.pi * i) / 34.0
-        landmarker.next_detections = [
-            RawHandDetection("Right", 0.96, _circle_hand(0.5, 0.5, ang))
-        ]
-        composited, metrics, decision = engine.process_frame(
-            blank, timestamp=1.0 + i / 30.0
-        )
+        landmarker.next_detections = [RawHandDetection("Right", 0.96, _circle_hand(0.5, 0.5, ang))]
+        composited, metrics, decision = engine.process_frame(blank, timestamp=1.0 + i / 30.0)
         assert composited.shape == (360, 640, 3)
 
     # Switch to hover (2 fingers) to finish stroke -> triggers circle auto-correction!

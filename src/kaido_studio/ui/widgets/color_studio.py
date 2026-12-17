@@ -13,7 +13,14 @@ from kaido_studio.colors.manager import (
     wheel_offset_to_hs,
 )
 from kaido_studio.core.models import RGBAColor
+from kaido_studio.ui.widgets.gesture_ui_bridge import (
+    UIHoverHit,
+    find_interactive_child,
+    trigger_widget_at_point,
+    widget_target_identity,
+)
 from kaido_studio.ui.widgets.glass_panel import GlassPanel
+from kaido_studio.ui.widgets.inspector_sections import format_tooltip
 
 
 class CircularColorWheel(QtWidgets.QWidget):
@@ -34,6 +41,7 @@ class CircularColorWheel(QtWidgets.QWidget):
         self._cached_dim: int = 0
         self._cached_val: float = -1.0
         self._dragging: bool = False
+        self._hover_hs: tuple[float, float] | None = None
 
     def set_state(
         self,
@@ -135,6 +143,41 @@ class CircularColorWheel(QtWidgets.QWidget):
         self.update()
         return True
 
+    def preview_at(self, pos: QtCore.QPointF) -> tuple[float, float, RGBAColor] | None:
+        """Compute hovered wheel `(hue, sat, color)` without mutating active brush color."""
+        dim = min(self.width(), self.height())
+        cx = self.width() * 0.5
+        cy = self.height() * 0.5
+        outer_r = dim * 0.46
+        inner_r = dim * 0.165
+        dx = pos.x() - cx
+        dy = pos.y() - cy
+        dist = math.hypot(dx, dy)
+        if dist < inner_r * 0.9 or dist > outer_r * 1.04:
+            self.clear_hover()
+            return None
+        hs = wheel_offset_to_hs(dx, dy, outer_r)
+        if hs is None:
+            self.clear_hover()
+            return None
+        hue = hs[0]
+        sat = max(0.0, min(1.0, (dist - inner_r) / max(1.0, outer_r - inner_r)))
+        self._hover_hs = (hue, sat)
+        self.update()
+        col = QtGui.QColor.fromHsvF(hue % 1.0, sat, self._value)
+        return hue, sat, RGBAColor(col.red(), col.green(), col.blue(), 255)
+
+    def clear_hover(self) -> None:
+        if self._hover_hs is not None:
+            self._hover_hs = None
+            self.update()
+
+    def apply_hs(self, hue: float, sat: float) -> None:
+        self._hue = hue % 1.0
+        self._saturation = max(0.0, min(1.0, sat))
+        self.color_picked.emit(self._hue, self._saturation)
+        self.update()
+
     def mousePressEvent(self, event: QtGui.QMouseEvent) -> None:
         if event.button() == QtCore.Qt.MouseButton.LeftButton and self.pick_at(event.position()):
             self._dragging = True
@@ -190,6 +233,15 @@ class CircularColorWheel(QtWidgets.QWidget):
         painter.setPen(QtGui.QPen(QtGui.QColor(255, 255, 255), 1.5))
         painter.drawEllipse(dot_pt, 6.5, 6.5)
 
+        if self._hover_hs is not None:
+            h_hue, h_sat = self._hover_hs
+            h_ring = inner_r + h_sat * (outer_r - inner_r)
+            hx, hy = hs_to_wheel_offset(h_hue, 1.0, h_ring)
+            hov_pt = QtCore.QPointF(cx + hx, cy + hy)
+            painter.setPen(QtGui.QPen(QtGui.QColor(56, 189, 248, 245), 2.5))
+            painter.setBrush(QtGui.QBrush(QtGui.QColor(56, 189, 248, 85)))
+            painter.drawEllipse(hov_pt, 9.0, 9.0)
+
 
 class _SwatchButton(QtWidgets.QPushButton):
     """Compact rounded swatch button supporting active outline and optional removal."""
@@ -209,7 +261,7 @@ class _SwatchButton(QtWidgets.QPushButton):
         self.setStyleSheet(
             f"QPushButton {{ background-color: {self.color.to_hex()}; "
             f"border: {border}; border-radius: {self.width() // 2}px; padding: 0px; }}"
-            f"QPushButton:hover {{ border: 2px solid #38BDF8; }}"
+            f"QPushButton:hover, QPushButton[handHover='true'] {{ border: 2.5px solid #38BDF8; }}"
         )
 
 
@@ -257,6 +309,13 @@ class FloatingColorStudio(GlassPanel):
         wheel_row = QtWidgets.QHBoxLayout()
         wheel_row.addStretch()
         self.wheel = CircularColorWheel()
+        self.wheel.setToolTip(
+            format_tooltip(
+                "Circular HSV Color Wheel",
+                "Hover or pinch any ring hue to pick active brush & shape color.",
+                gesture="2 Fingers Dwell / Pinch",
+            )
+        )
         self.wheel.color_picked.connect(self._on_wheel_picked)
         wheel_row.addWidget(self.wheel)
         wheel_row.addStretch()
@@ -334,6 +393,12 @@ class FloatingColorStudio(GlassPanel):
         # Quick Apply to Selected Shape
         self.apply_sel_btn = QtWidgets.QPushButton("Apply Color to Selected Shape")
         self.apply_sel_btn.setProperty("variant", "primary")
+        self.apply_sel_btn.setToolTip(
+            format_tooltip(
+                "Apply Color to Selected Object",
+                "Recolor the currently highlighted canvas shape or stroke.",
+            )
+        )
         self.apply_sel_btn.clicked.connect(self.apply_to_selected_requested.emit)
         layout.addWidget(self.apply_sel_btn)
 
@@ -471,8 +536,41 @@ class FloatingColorStudio(GlassPanel):
         finally:
             self._updating_ui = False
 
+    def handle_gesture_hover(self, local_pos: QtCore.QPoint) -> UIHoverHit | None:
+        """Detect hovered wheel sector, swatch, slider, or action button under hand cursor."""
+        if not self.isVisible() or not self.rect().contains(local_pos):
+            self.wheel.clear_hover()
+            return None
+
+        wheel_pt = self.wheel.mapFrom(self, local_pos)
+        if self.wheel.rect().contains(wheel_pt):
+            preview = self.wheel.preview_at(QtCore.QPointF(wheel_pt))
+            if preview is not None:
+                hue, sat, rgba = preview
+                h_bucket = int(round((hue % 1.0) * 36.0)) % 36
+                s_bucket = int(round(sat * 5.0))
+                hex_c = rgba.to_hex()
+                return UIHoverHit(
+                    target_key=f"wheel:{h_bucket}:{s_bucket}",
+                    label=f"Pick {hex_c}",
+                    activate=lambda hh=hue, ss=sat: self.wheel.apply_hs(hh, ss),
+                )
+        else:
+            self.wheel.clear_hover()
+
+        child = find_interactive_child(self, local_pos)
+        if child is not None:
+            t_key, lbl = widget_target_identity(child)
+            return UIHoverHit(
+                target_key=t_key,
+                label=lbl,
+                activate=lambda p=QtCore.QPoint(local_pos): self.handle_gesture_point(p, True),
+                widget=child,
+            )
+        return None
+
     def handle_gesture_point(self, local_pos: QtCore.QPoint, is_press: bool) -> bool:
-        """Allow hand pinch gestures to pick colors on the wheel or click swatches."""
+        """Allow hand pinch gestures to pick colors on the wheel, swatches, or sliders."""
         if not self.isVisible() or not self.rect().contains(local_pos):
             return False
 
@@ -481,9 +579,5 @@ class FloatingColorStudio(GlassPanel):
             if self.wheel.pick_at(QtCore.QPointF(wheel_pt)):
                 return True
 
-        if is_press:
-            child = self.childAt(local_pos)
-            if isinstance(child, QtWidgets.QAbstractButton):
-                child.click()
-                return True
+        trigger_widget_at_point(self, local_pos, is_press)
         return True

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kaido Interactive Creative Studio Icon">
+  <defs>
+    <linearGradient id="tileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="52%" stop-color="#0F182E"/>
+      <stop offset="100%" stop-color="#191136"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="cubeFillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="cubeFillRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="cubeFillTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="strokeRibbon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <radialGradient id="coreAura" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070B16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tipGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="38%" stop-color="#38BDF8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle Dark Glass Base -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#tileBg)"/>
+  <circle cx="256" cy="248" r="210" fill="url(#coreAura)"/>
+
+  <!-- Subtle Inner Glass Rim -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="url(#rimGrad)" stroke-width="10"/>
+  <path d="M 110 38 Q 256 32 402 38" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Central 3D Isometric Glass Cube (representing 3D Creative Studio) -->
+  <!-- Back subtle glow -->
+  <polygon points="256,102 388,178 388,330 256,406 124,330 124,178"
+           fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="26" stroke-linejoin="round"/>
+  <!-- Top face -->
+  <polygon points="256,102 388,178 256,254 124,178" fill="url(#cubeFillTop)"/>
+  <!-- Left face -->
+  <polygon points="124,178 256,254 256,406 124,330" fill="url(#cubeFillFront)"/>
+  <!-- Right face -->
+  <polygon points="388,178 256,254 256,406 388,330" fill="url(#cubeFillRight)"/>
+
+  <!-- Cube Crisp Edges -->
+  <polygon points="256,102 388,178 388,330 256,406 124,330 124,178"
+           fill="none" stroke="url(#rimGrad)" stroke-width="11" stroke-linejoin="round"/>
+  <polyline points="124,178 256,254 388,178" fill="none" stroke="#E0F2FE" stroke-opacity="0.88" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="256" y1="254" x2="256" y2="406" stroke="#E0F2FE" stroke-opacity="0.88" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Dynamic Luminous Air-Drawing Ribbon Weaving Around the 3D Cube -->
+  <path d="M 98 342 C 122 252, 184 360, 256 266 C 314 190, 344 152, 398 134"
+        fill="none" stroke="#EC4899" stroke-opacity="0.28" stroke-width="38" stroke-linecap="round"/>
+  <path d="M 98 342 C 122 252, 184 360, 256 266 C 314 190, 344 152, 398 134"
+        fill="none" stroke="url(#strokeRibbon)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 102 338 C 126 252, 186 356, 256 266 C 312 192, 342 154, 396 135"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Tracking Fingertip Node & Magic Creative Sparkle at Ribbon Tip -->
+  <circle cx="398" cy="134" r="36" fill="url(#tipGlow)"/>
+  <circle cx="398" cy="134" r="14" fill="#FFFFFF" stroke="#38BDF8" stroke-width="5"/>
+
+  <!-- Secondary Hand Dual-Tracking Anchor Nodes -->
+  <circle cx="98" cy="342" r="11" fill="#38BDF8" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="152" cy="126" r="10" fill="#A855F7" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="3.5"/>
+</svg>

@@ -20,6 +20,9 @@ dev = [
     "pytest>=8.0.0",
     "ruff>=0.4.0",
 ]
+packaging = [
+    "pyinstaller>=6.0.0",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

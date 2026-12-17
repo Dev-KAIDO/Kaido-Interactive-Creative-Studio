@@ -114,6 +114,20 @@ def test_mainwindow_toolbar_color_studio_themes_and_visual_grab(
     win.floating_toolbar.panel_btn.click()
     assert win.side_panel.isVisible() is True
 
+    # 5. Dual-hand settings UI & compact hand status indicator pill
+    assert win.canvas_view.hand_status_pill.isVisible() is True
+    assert "Primary" in win.canvas_view.right_hand_lbl.text()
+    assert "Secondary" in win.canvas_view.left_hand_lbl.text()
+
+    win.side_panel.swap_roles_btn.click()
+    assert win.engine.settings.tracking.primary_hand == "Left"
+    assert "Primary" in win.canvas_view.left_hand_lbl.text()
+
+    win.side_panel.dual_hand_chk.setChecked(False)
+    assert win.engine.settings.tracking.enable_dual_hand is False
+    win.side_panel.dual_hand_chk.setChecked(True)
+    assert win.engine.settings.tracking.enable_dual_hand is True
+
     win.close()
     assert win.engine.camera.is_opened is False
 

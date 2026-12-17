@@ -34,8 +34,8 @@ class OneEuroFilter:
 
     def __init__(
         self,
-        min_cutoff: float = 1.4,
-        beta: float = 4.0,
+        min_cutoff: float = 2.0,
+        beta: float = 7.0,
         d_cutoff: float = 1.0,
     ) -> None:
         self.min_cutoff = float(min_cutoff)
@@ -163,8 +163,8 @@ class MovingAverageFilter:
 def create_point_filter(
     method: SmoothingMethod,
     *,
-    one_euro_min_cutoff: float = 1.4,
-    one_euro_beta: float = 4.0,
+    one_euro_min_cutoff: float = 2.0,
+    one_euro_beta: float = 7.0,
     one_euro_d_cutoff: float = 1.0,
     kalman_process_noise: float = 0.015,
     kalman_measurement_noise: float = 0.0004,

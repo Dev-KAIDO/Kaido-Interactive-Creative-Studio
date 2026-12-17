@@ -159,8 +159,10 @@ def test_color_conversion_and_event_bus() -> None:
 
     bus = EventBus()
     seen: list[str] = []
+
     def handler(payload):
         return seen.append(str(payload))
+
     bus.subscribe("ping", handler)
     bus.emit("ping", "ok")
     bus.unsubscribe("ping", handler)
